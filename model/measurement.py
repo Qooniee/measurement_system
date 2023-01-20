@@ -2,7 +2,7 @@ import os
 path = os.getcwd()
 from collections import deque
 import numpy as np
-import adafruit_bno055
+from Adafruit_BNO055 import BNO055
 import busio
 import board
 
@@ -48,7 +48,7 @@ class MeasBNO055:
             
     def connect(self):
         i2c = busio.I2C(board.SCL, board.SDA)# Access i2c using SCL and SDA
-        bno = adafruit_bno055.BNO055_I2C(i2c)# Connect BNO055. Default: NDOF_MODE(12)
+        bno = BNO055.BNO055_I2C(i2c)# Connect BNO055. Default: NDOF_MODE(12)
         #self.bno.use_external_crystal = True
         print("Established connection with BNO055")
         return i2c, bno
@@ -85,3 +85,10 @@ class MeasBNO055:
         pitch = COEF_EULER2DEG * (np.arcsin(-2.0 * (_x * _z - _y * _w) / (sqx + sqy + sqz + sqw)))# Pitch
         roll = COEF_EULER2DEG * (np.arctan2(2.0 * (_y * _z + _x * _w), (-sqx - sqy + sqz + sqw)))# Roll
         return roll, pitch, yaw
+    
+    
+if __name__ == '__main__':
+    import time
+    start = time.time()
+    end = time.time()
+    print(end - start)
